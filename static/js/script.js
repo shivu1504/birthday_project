@@ -23,17 +23,20 @@ function playFinalVideoWithSound() {
 }
 
 function setPhotoSources() {
-  const shuffledPhotos = [...PHOTO_POOL].sort(() => Math.random() - 0.5);
-  let photoIndex = 0;
-  document.querySelectorAll('.photo[data-image]').forEach((photo) => {
-    if (!photo.classList.contains('hero-photo')) {
-      photo.dataset.image = shuffledPhotos[photoIndex % shuffledPhotos.length];
-      photoIndex += 1;
-    }
-    const file = photo.dataset.image;
-    const img = new Image();
-    img.onload = () => { photo.style.backgroundImage = `linear-gradient(135deg, rgba(8,8,14,.15), rgba(8,8,14,.45)), url("/static/images/${encodeURIComponent(file)}")`; photo.classList.add('has-image'); };
-    img.src = `/static/images/${encodeURIComponent(file)}`;
+  pages.forEach((page) => {
+    const pagePhotos = [...page.querySelectorAll('.photo[data-image]')];
+    const uniquePhotos = [...PHOTO_POOL].sort(() => Math.random() - 0.5);
+    let photoIndex = 0;
+    pagePhotos.forEach((photo) => {
+      if (!photo.classList.contains('hero-photo')) {
+        photo.dataset.image = uniquePhotos[photoIndex % uniquePhotos.length];
+        photoIndex += 1;
+      }
+      const file = photo.dataset.image;
+      const img = new Image();
+      img.onload = () => { photo.style.backgroundImage = `linear-gradient(135deg, rgba(8,8,14,.15), rgba(8,8,14,.45)), url("/static/images/${encodeURIComponent(file)}")`; photo.classList.add('has-image'); };
+      img.src = `/static/images/${encodeURIComponent(file)}`;
+    });
   });
 }
 
@@ -70,6 +73,9 @@ document.querySelector('.finale').addEventListener('click', () => {
 
 document.querySelector('.final-copy h2').childNodes[0].nodeValue = `${CONFIG.friendName} `;
 document.querySelector('.final-copy cite').textContent = `— From ${CONFIG.authorName}`;
+document.querySelectorAll('.photo-card > span').forEach((label) => label.remove());
+document.querySelectorAll('.timeline-photo, .scatter-photo, .final-photos .photo, .photo-film .photo')
+  .forEach((photo) => { photo.textContent = ''; });
 fetch(birthdayVideo.dataset.video, { method: 'HEAD' })
   .then((response) => {
     if (response.ok) {
