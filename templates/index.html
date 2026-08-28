@@ -62,7 +62,16 @@
 
     <section class="story-page buildup" data-page="7" aria-label="Chapter 7" hidden><div class="buildup-glow"></div><div class="buildup-copy"><p>YOU'VE COME THIS FAR.</p><p>ONE LAST STEP.</p><h2>ARE YOU READY?</h2><button class="next pulse" data-next>Continue <b>→</b></button></div></section>
 
-    <section class="story-page finale" data-page="8" aria-label="Final reveal" hidden>
+    <section class="story-page prank" data-page="8" aria-label="A small prank" hidden>
+      <div class="prank-stamp">PLOT TWIST</div>
+      <div class="prank-copy">
+        <p class="prank-small">AFTER ALL THAT...</p>
+        <h2>TUJHE KYA LAGA?</h2>
+        <p class="prank-line">MAIN WISH KARUNGA? <span>😌</span></p>
+      </div>
+    </section>
+
+    <section class="story-page finale" data-page="9" aria-label="Final reveal" hidden>
       <!-- VIDEO: Add static/images/birthday-video.mp4 to play it behind the final reveal. -->
       <video class="birthday-video" src="{{ url_for('static', filename='images/birthday-video.mp4') }}" data-video="{{ url_for('static', filename='images/birthday-video.mp4') }}" preload="auto" playsinline aria-label="Birthday video"></video>
       <div class="photo-film" aria-hidden="true">

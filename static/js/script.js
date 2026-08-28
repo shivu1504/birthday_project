@@ -12,6 +12,14 @@ const story = document.querySelector('#story');
 const birthdayVideo = document.querySelector('.birthday-video');
 let current = 0;
 let transitioning = false;
+let prankTimer;
+
+function prepareVideoForReveal() {
+  birthdayVideo.currentTime = 0;
+  birthdayVideo.muted = true;
+  birthdayVideo.volume = 0;
+  birthdayVideo.play().catch(() => {});
+}
 
 function playFinalVideoWithSound() {
   birthdayVideo.currentTime = 0;
@@ -42,9 +50,11 @@ function setPhotoSources() {
 
 function activate(index, instant = false) {
   if (transitioning || index === current || index < 0 || index >= pages.length) return;
+  window.clearTimeout(prankTimer);
   transitioning = true;
   const outgoing = pages[current];
   const incoming = pages[index];
+  if (index === pages.length - 2) prepareVideoForReveal();
   if (index === pages.length - 1) playFinalVideoWithSound();
   outgoing.classList.add('exit');
   const delay = instant ? 0 : 620;
@@ -54,6 +64,11 @@ function activate(index, instant = false) {
     requestAnimationFrame(() => incoming.classList.add('active'));
     current = index;
     story.style.setProperty('--progress', `${(current / (pages.length - 1)) * 100}%`);
+    if (current === pages.length - 2) {
+      prankTimer = window.setTimeout(() => {
+        if (current === pages.length - 2) activate(pages.length - 1);
+      }, 10000);
+    }
     window.setTimeout(() => { transitioning = false; }, instant ? 30 : 720);
   }, delay);
 }
@@ -61,7 +76,7 @@ function activate(index, instant = false) {
 document.querySelectorAll('[data-next]').forEach((button) => button.addEventListener('click', () => activate(current + 1)));
 document.querySelectorAll('[data-restart]').forEach((button) => button.addEventListener('click', () => activate(0)));
 window.addEventListener('keydown', (event) => {
-  if (event.key === 'ArrowRight') { event.preventDefault(); activate(current + 1); }
+  if (event.key === 'ArrowRight' && current !== pages.length - 2) { event.preventDefault(); activate(current + 1); }
   if (event.key === 'Escape') { event.preventDefault(); activate(0); }
 });
 document.querySelector('.finale').addEventListener('click', () => {
