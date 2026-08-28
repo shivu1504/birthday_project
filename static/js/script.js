@@ -17,7 +17,7 @@ let prankTimer;
 function prepareVideoForReveal() {
   birthdayVideo.currentTime = 0;
   birthdayVideo.muted = true;
-  birthdayVideo.volume = 0;
+  birthdayVideo.volume = 1;
   birthdayVideo.play().catch(() => {});
 }
 
@@ -25,9 +25,12 @@ function playFinalVideoWithSound() {
   birthdayVideo.currentTime = 0;
   birthdayVideo.muted = false;
   birthdayVideo.volume = 1;
-  birthdayVideo.play().catch(() => {
-    document.querySelector('.finale').classList.add('needs-sound-tap');
-  });
+  const playback = birthdayVideo.play();
+  if (playback) {
+    playback.catch(() => {
+      document.querySelector('.finale').classList.add('needs-sound-tap');
+    });
+  }
 }
 
 function setPhotoSources() {
@@ -84,6 +87,10 @@ document.querySelector('.finale').addEventListener('click', () => {
     document.querySelector('.finale').classList.remove('needs-sound-tap');
     playFinalVideoWithSound();
   }
+});
+
+birthdayVideo.addEventListener('error', () => {
+  document.querySelector('.finale').classList.add('needs-sound-tap');
 });
 
 document.querySelector('.final-copy h2').childNodes[0].nodeValue = `${CONFIG.friendName} `;
