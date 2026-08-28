@@ -1,0 +1,423 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0a0a0a;
+    color: white;
+}
+
+.page {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 20px;
+    color: #aaaaaa;
+    margin-bottom: 40px;
+}
+
+button {
+    padding: 14px 30px;
+
+    background: transparent;
+    color: white;
+
+    border: 1px solid white;
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+
+    transition: 0.3s;
+}
+
+button:hover {
+    background: white;
+    color: black;
+}
+
+.page-two {
+    position: absolute;
+
+    inset: 0;
+
+    min-height: 100vh;
+
+    background: #080808;
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    overflow: hidden;
+}
+
+.memory-header {
+    text-align: center;
+
+    max-width: 650px;
+
+    margin-bottom: 50px;
+
+    opacity: 0;
+
+    transform: translateY(-30px);
+}
+
+.memory-header h2 {
+    font-size: clamp(45px, 7vw, 85px);
+
+    font-weight: 400;
+
+    margin-bottom: 20px;
+}
+
+.memory-header p:last-child {
+    color: #aaa;
+
+    font-size: 17px;
+
+    line-height: 1.7;
+}
+
+.memory-grid {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 30px;
+
+    max-width: 1100px;
+
+    width: 100%;
+
+    margin-bottom: 45px;
+}
+
+.memory-card {
+    width: 280px;
+
+    padding: 10px;
+
+    background: #111;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    opacity: 0;
+
+    transform: translateY(80px) scale(0.8);
+
+    transition: transform 0.5s ease;
+}
+
+.memory-card img {
+    width: 100%;
+
+    height: 320px;
+
+    object-fit: cover;
+
+    display: block;
+}
+
+.memory-card p {
+    padding: 15px 5px 8px;
+
+    color: #aaa;
+
+    font-size: 14px;
+}
+
+.card-one {
+    transform: rotate(-5deg) translateY(80px) scale(0.8);
+}
+
+.card-two {
+    transform: rotate(2deg) translateY(80px) scale(0.8);
+}
+
+.card-three {
+    transform: rotate(6deg) translateY(80px) scale(0.8);
+}
+
+#memoryNextBtn {
+    opacity: 0;
+
+    transform: translateY(20px);
+}
+
+.page-two.active {
+    opacity: 1;
+
+    visibility: visible;
+
+    pointer-events: auto;
+}
+
+.page-two.active .memory-header {
+    animation: memoryHeaderReveal 1s ease forwards;
+}
+
+.page-two.active .card-one {
+    animation: cardReveal 1s ease 0.5s forwards;
+}
+
+.page-two.active .card-two {
+    animation: cardReveal 1s ease 0.8s forwards;
+}
+
+.page-two.active .card-three {
+    animation: cardReveal 1s ease 1.1s forwards;
+}
+
+.page-two.active #memoryNextBtn {
+    animation: buttonReveal 1s ease 1.6s forwards;
+}
+
+@keyframes memoryHeaderReveal {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes cardReveal {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(80px) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+@keyframes buttonReveal {
+
+    from {
+        opacity: 0;
+
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+.memory-card:hover {
+    transform: translateY(-15px) scale(1.04) rotate(0deg);
+
+    border-color: rgba(255, 255, 255, 0.4);
+
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.card-one {
+    animation: cardReveal 1s ease 0.5s forwards,
+               floatOne 5s ease-in-out 2s infinite;
+}
+
+.card-two {
+    animation: cardReveal 1s ease 0.8s forwards,
+               floatTwo 6s ease-in-out 2s infinite;
+}
+
+.card-three {
+    animation: cardReveal 1s ease 1.1s forwards,
+               floatThree 5.5s ease-in-out 2s infinite;
+}
+
+@keyframes floatOne {
+
+    0%, 100% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: -10px;
+    }
+
+}
+
+@keyframes floatTwo {
+
+    0%, 100% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: 12px;
+    }
+
+}
+
+@keyframes floatThree {
+
+    0%, 100% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: -8px;
+    }
+
+}
+
+.page-two {
+    position: absolute;
+
+    inset: 0;
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #181818 0%,
+            #080808 45%,
+            #020202 100%
+        );
+
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+
+    overflow: hidden;
+}
+
+.particles {
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+}
+
+.particles span {
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    opacity: 0.2;
+
+    animation: particleFloat 8s linear infinite;
+}
+
+.particles span:nth-child(1) {
+    left: 10%;
+    top: 80%;
+    animation-delay: 0s;
+}
+
+.particles span:nth-child(2) {
+    left: 25%;
+    top: 70%;
+    animation-delay: 2s;
+}
+
+.particles span:nth-child(3) {
+    left: 45%;
+    top: 90%;
+    animation-delay: 4s;
+}
+
+.particles span:nth-child(4) {
+    left: 65%;
+    top: 75%;
+    animation-delay: 1s;
+}
+
+.particles span:nth-child(5) {
+    left: 80%;
+    top: 85%;
+    animation-delay: 3s;
+}
+
+.particles span:nth-child(6) {
+    left: 90%;
+    top: 65%;
+    animation-delay: 5s;
+}
+
+@keyframes particleFloat {
+
+    from {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 0.3;
+    }
+
+    to {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+
+}

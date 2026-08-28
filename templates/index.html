@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07070b">
+  <title>A story, for Zameer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/fixes.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/prank.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/surprise.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+</head>
+<body>
+  <main id="story" aria-live="polite">
+    <div class="grain" aria-hidden="true"></div><div class="progress" aria-hidden="true"><span></span></div>
+
+    <section class="story-page beginning active" data-page="1" aria-label="Chapter 1">
+      <!-- IMAGE 01: Replace with first-meeting.jpg -->
+      <div class="hero-photo photo" data-image="final-02.jpg">Hero</div><div class="vignette"></div>
+      <div class="chapter intro-copy"><p class="eyebrow">CHAPTER 01 <i></i> THE BEGINNING</p><h1>Some stories begin<br><em>unexpectedly.</em></h1><p class="lede">And sometimes, you don't realize how important a moment is until much later.</p><button class="next" data-next>Next <b>→</b></button></div>
+    </section>
+
+    <section class="story-page memories" data-page="2" aria-label="Chapter 2" hidden>
+      <div class="orb orb-one"></div><div class="particle-field" aria-hidden="true"></div>
+      <div class="chapter memories-copy"><p class="eyebrow">CHAPTER 02 <i></i> THE MEMORIES</p><h2>And then<span>...</span></h2><p class="lede">One moment became another.<br>And somehow, memories started collecting themselves.</p></div>
+      <div class="memory-cards">
+        <!-- IMAGE 02: Replace with memory-01.jpg --><article class="photo-card photo" data-image="memory-01.jpg"><span>MEMORY 01</span><p>One of those moments.</p></article>
+        <!-- IMAGE 03: Replace with memory-02.jpg --><article class="photo-card photo" data-image="memory-02.jpg"><span>MEMORY 02</span><p>Another one worth remembering.</p></article>
+        <!-- IMAGE 04: Replace with memory-03.jpg --><article class="photo-card photo" data-image="memory-03.jpg"><span>MEMORY 03</span><p>And then there were more.</p></article>
+        <!-- IMAGE 05: Replace with memory-04.jpg --><article class="photo-card photo" data-image="memory-04.jpg"><span>MEMORY 04</span><p>A frame from our story.</p></article>
+      </div><button class="next bottom-next" data-next>Keep going <b>→</b></button>
+    </section>
+
+    <section class="story-page timeline-page" data-page="3" aria-label="Chapter 3" hidden>
+      <div class="chapter"><p class="eyebrow">CHAPTER 03 <i></i> THE TIMELINE</p><h2>Little moments.<br><em>Lasting marks.</em></h2></div>
+      <div class="timeline">
+        <!-- IMAGE 06: Replace with timeline-01.jpg --><article><div class="node"></div><div class="timeline-photo photo" data-image="timeline-01.jpg">01</div><small>DATE / YEAR</small><h3>The first meeting</h3><p>The page where it all started.</p></article>
+        <!-- IMAGE 07: Replace with timeline-02.jpg --><article><div class="node"></div><div class="timeline-photo photo" data-image="timeline-02.jpg">02</div><small>DATE / YEAR</small><h3>The next chapter</h3><p>A memory that stuck around.</p></article>
+        <!-- IMAGE 08: Replace with timeline-03.jpg --><article><div class="node"></div><div class="timeline-photo photo" data-image="timeline-03.jpg">03</div><small>DATE / YEAR</small><h3>Another memory</h3><p>A little more of the story.</p></article>
+        <!-- IMAGE 09: Replace with timeline-04.jpg --><article><div class="node"></div><div class="timeline-photo photo" data-image="timeline-04.jpg">04</div><small>AND THEN...</small><h3>More to come</h3><p>Still being written.</p></article>
+      </div><button class="next bottom-next" data-next>Continue <b>→</b></button>
+    </section>
+
+    <section class="story-page mystery" data-page="4" aria-label="Chapter 4" hidden><div class="scanlines"></div><div class="mystery-copy"><p>WAIT<span>...</span></p><p>THERE'S SOMETHING</p><p>I NEVER TOLD YOU.</p><p class="keep">KEEP GOING.</p><button class="next" data-next>Continue <b>→</b></button></div></section>
+
+    <section class="story-page explosion" data-page="5" aria-label="Chapter 5" hidden>
+      <div class="particle-field" aria-hidden="true"></div>
+      <!-- IMAGE 10-17: Replace with memory images -->
+      <div class="scatter"><div class="scatter-photo photo" data-image="memory-01.jpg">01</div><div class="scatter-photo photo" data-image="memory-02.jpg">02</div><div class="scatter-photo photo" data-image="memory-03.jpg">03</div><div class="scatter-photo photo" data-image="timeline-01.jpg">04</div><div class="scatter-photo photo" data-image="timeline-02.jpg">05</div><div class="scatter-photo photo" data-image="timeline-03.jpg">06</div><div class="scatter-photo photo" data-image="memory-04.jpg">07</div></div>
+      <div class="explosion-copy"><h2>Too many memories<br>to fit on <em>one screen.</em></h2><p>And somehow, there are still more.</p></div><button class="next bottom-next" data-next>Next <b>→</b></button>
+    </section>
+
+    <section class="story-page emotional" data-page="6" aria-label="Chapter 6" hidden>
+      <!-- IMAGE 18: Replace with portrait.jpg --><div class="portrait photo" data-image="portrait.jpg"><span>A FAVOURITE FRAME</span></div><div class="soft-vignette"></div>
+      <div class="emotional-copy"><p>Some people enter your life<span>...</span></p><p><em>...and somehow become part of it.</em></p><p>You're one of those people.</p><button class="next" data-next>One more <b>→</b></button></div>
+    </section>
+
+    <section class="story-page buildup" data-page="7" aria-label="Chapter 7" hidden><div class="buildup-glow"></div><div class="buildup-copy"><p>YOU'VE COME THIS FAR.</p><p>ONE LAST STEP.</p><h2>ARE YOU READY?</h2><button class="next pulse" data-next>Continue <b>→</b></button></div></section>
+
+    <section class="story-page finale" data-page="8" aria-label="Final reveal" hidden>
+      <!-- VIDEO: Add static/images/birthday-video.mp4 to play it behind the final reveal. -->
+      <video class="birthday-video" data-video="{{ url_for('static', filename='images/birthday-video.mp4') }}" autoplay muted loop playsinline aria-hidden="true"></video>
+      <div class="photo-film" aria-hidden="true">
+        <div class="photo" data-image="final-01.jpg"></div><div class="photo" data-image="final-02.jpg"></div>
+        <div class="photo" data-image="final-03.jpg"></div><div class="photo" data-image="final-04.jpg"></div>
+      </div>
+      <div class="video-shade"></div>
+      <div class="final-light"></div><div class="final-particles" aria-hidden="true"></div>
+      <!-- IMAGE 19-22: Replace with final-01.jpg through final-04.jpg --><div class="final-photos"><div class="photo" data-image="final-01.jpg">01</div><div class="photo" data-image="final-02.jpg">02</div><div class="photo" data-image="final-03.jpg">03</div><div class="photo" data-image="final-04.jpg">04</div></div>
+      <div class="final-copy"><p>HAPPY</p><h1>BIRTHDAY</h1><h2>ZAMEER <span>♥</span></h2><blockquote>From the first memory to all the memories we haven't made yet,<br>I'm genuinely glad we met.</blockquote><cite>— From Shiv</cite><button class="restart" data-restart>Begin again ↺</button></div>
+    </section>
+  </main>
+  <script>window.GALLERY_IMAGES = {{ gallery_images | tojson }};</script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body></html>

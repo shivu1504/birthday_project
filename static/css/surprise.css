@@ -1,0 +1,14 @@
+/* The final chapter now lands as a quick, high-energy surprise. */
+.finale.active .final-light { animation: surpriseFlash .72s forwards var(--ease); }
+.finale.active .final-copy { animation: surpriseWords .7s .26s forwards var(--ease); }
+.finale.active .final-photos > div { animation-delay: .7s, 1.25s; }
+@keyframes surpriseFlash {
+  0% { transform: scale(.1); opacity: 0; }
+  30% { transform: scale(290); opacity: .62; }
+  100% { transform: scale(210); opacity: .16; }
+}
+@keyframes surpriseWords {
+  0% { opacity: 0; transform: scale(1.45); filter: blur(17px); }
+  65% { opacity: 1; transform: scale(.96); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1); filter: none; }
+}

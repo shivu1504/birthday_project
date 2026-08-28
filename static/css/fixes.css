@@ -1,0 +1,4 @@
+/* Keeps the Chapter 07 control visible while its pulse begins. */
+.buildup-copy .pulse {
+  animation: rise .7s 3.3s forwards, pulse 1.4s 4s infinite !important;
+}
