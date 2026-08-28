@@ -14,11 +14,12 @@ let current = 0;
 let transitioning = false;
 
 function playFinalVideoWithSound() {
-  if (!birthdayVideo.src) return;
   birthdayVideo.currentTime = 0;
   birthdayVideo.muted = false;
   birthdayVideo.volume = 1;
-  birthdayVideo.play().catch(() => {});
+  birthdayVideo.play().catch(() => {
+    document.querySelector('.finale').classList.add('needs-sound-tap');
+  });
 }
 
 function setPhotoSources() {
@@ -60,13 +61,18 @@ window.addEventListener('keydown', (event) => {
   if (event.key === 'ArrowRight') { event.preventDefault(); activate(current + 1); }
   if (event.key === 'Escape') { event.preventDefault(); activate(0); }
 });
+document.querySelector('.finale').addEventListener('click', () => {
+  if (current === pages.length - 1) {
+    document.querySelector('.finale').classList.remove('needs-sound-tap');
+    playFinalVideoWithSound();
+  }
+});
 
 document.querySelector('.final-copy h2').childNodes[0].nodeValue = `${CONFIG.friendName} `;
 document.querySelector('.final-copy cite').textContent = `— From ${CONFIG.authorName}`;
 fetch(birthdayVideo.dataset.video, { method: 'HEAD' })
   .then((response) => {
     if (response.ok) {
-      birthdayVideo.src = birthdayVideo.dataset.video;
       document.querySelector('.finale').classList.add('has-video');
     }
   })

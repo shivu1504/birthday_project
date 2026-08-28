@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/prank.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/surprise.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/sound.css') }}">
 </head>
 <body>
   <main id="story" aria-live="polite">
@@ -63,7 +64,7 @@
 
     <section class="story-page finale" data-page="8" aria-label="Final reveal" hidden>
       <!-- VIDEO: Add static/images/birthday-video.mp4 to play it behind the final reveal. -->
-      <video class="birthday-video" data-video="{{ url_for('static', filename='images/birthday-video.mp4') }}" preload="auto" playsinline aria-label="Birthday video"></video>
+      <video class="birthday-video" src="{{ url_for('static', filename='images/birthday-video.mp4') }}" data-video="{{ url_for('static', filename='images/birthday-video.mp4') }}" preload="auto" playsinline aria-label="Birthday video"></video>
       <div class="photo-film" aria-hidden="true">
         <div class="photo" data-image="final-01.jpg"></div><div class="photo" data-image="final-02.jpg"></div>
         <div class="photo" data-image="final-03.jpg"></div><div class="photo" data-image="final-04.jpg"></div>

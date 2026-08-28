@@ -1,0 +1,2 @@
+/* Fallback only for browsers that require an extra tap before audible media. */
+.finale.needs-sound-tap::after{content:'Tap anywhere for sound';position:absolute;z-index:15;bottom:7vh;left:50%;translate:-50% 0;border:1px solid #fff8;padding:12px 18px;background:#08080bcc;color:#fff;font:10px 'DM Mono',monospace;letter-spacing:.12em;white-space:nowrap}.finale.needs-sound-tap{cursor:pointer}
