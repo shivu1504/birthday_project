@@ -63,7 +63,7 @@
 
     <section class="story-page finale" data-page="8" aria-label="Final reveal" hidden>
       <!-- VIDEO: Add static/images/birthday-video.mp4 to play it behind the final reveal. -->
-      <video class="birthday-video" data-video="{{ url_for('static', filename='images/birthday-video.mp4') }}" autoplay muted loop playsinline aria-hidden="true"></video>
+      <video class="birthday-video" data-video="{{ url_for('static', filename='images/birthday-video.mp4') }}" preload="auto" playsinline aria-label="Birthday video"></video>
       <div class="photo-film" aria-hidden="true">
         <div class="photo" data-image="final-01.jpg"></div><div class="photo" data-image="final-02.jpg"></div>
         <div class="photo" data-image="final-03.jpg"></div><div class="photo" data-image="final-04.jpg"></div>

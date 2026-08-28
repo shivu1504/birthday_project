@@ -9,8 +9,17 @@ const PHOTO_POOL = window.GALLERY_IMAGES?.length ? window.GALLERY_IMAGES : DEFAU
 
 const pages = [...document.querySelectorAll('.story-page')];
 const story = document.querySelector('#story');
+const birthdayVideo = document.querySelector('.birthday-video');
 let current = 0;
 let transitioning = false;
+
+function playFinalVideoWithSound() {
+  if (!birthdayVideo.src) return;
+  birthdayVideo.currentTime = 0;
+  birthdayVideo.muted = false;
+  birthdayVideo.volume = 1;
+  birthdayVideo.play().catch(() => {});
+}
 
 function setPhotoSources() {
   const shuffledPhotos = [...PHOTO_POOL].sort(() => Math.random() - 0.5);
@@ -32,6 +41,7 @@ function activate(index, instant = false) {
   transitioning = true;
   const outgoing = pages[current];
   const incoming = pages[index];
+  if (index === pages.length - 1) playFinalVideoWithSound();
   outgoing.classList.add('exit');
   const delay = instant ? 0 : 620;
   window.setTimeout(() => {
@@ -53,7 +63,6 @@ window.addEventListener('keydown', (event) => {
 
 document.querySelector('.final-copy h2').childNodes[0].nodeValue = `${CONFIG.friendName} `;
 document.querySelector('.final-copy cite').textContent = `— From ${CONFIG.authorName}`;
-const birthdayVideo = document.querySelector('.birthday-video');
 fetch(birthdayVideo.dataset.video, { method: 'HEAD' })
   .then((response) => {
     if (response.ok) {

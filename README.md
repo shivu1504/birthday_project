@@ -24,6 +24,7 @@ static/images/
 ## Customize
 
 - Put photos in `static/images/`. The opening image stays `first-meeting.jpg`; every other JPG, JPEG, PNG, or WebP image in that folder is shuffled across the remaining chapters each time the page reloads. See `static/images/README.txt` for the video name.
+- The final video plays with sound when the visitor presses the last Continue button. Browser autoplay rules require that user interaction for sound.
 - Change the friend and author names in the `CONFIG` block at the top of `static/js/script.js`.
 - Story copy lives in `templates/index.html`; image elements are preceded by replacement comments.
 
